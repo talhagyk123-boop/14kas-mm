@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aşık Şövalye'nin Destan Kapısı - Rümeysa'm</title>
+    <style>
+        /* ======================================= */
+        /* TEMEL STİLLER VE MİSTİK ORTA ÇAĞ ARKA PLANI */
+        /* ======================================= */
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=IM+Fell+English+SC&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400&display=swap');
+
+        :root {
+            --primary-bg: #2b2b2b; /* Koyu Gri (Taş duvar) */
+            --secondary-bg: #f5f5dc; /* Krem Rengi (Parşömen) */
+            --accent-red: #8b0000; /* Koyu Bordo (Hanedan kırmızısı) */
+            --accent-gold: #b8860b; /* Eski Altın */
+            --text-dark: #333333;
+            --text-light: #f0f0f0;
+            --font-display: 'Cinzel Decorative', serif; 
+            --font-body: 'Merriweather', serif; 
+            --font-script: 'IM Fell English SC', serif; 
+        }
+
+        body {
+            font-family: var(--font-body);
+            margin: 0;
+            padding: 0;
+            background-color: var(--primary-bg);
+            color: var(--text-light);
+            line-height: 1.8;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Destan Kapısı (Preloader) Stili */
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(to bottom, #100f12 0%, #2b2b2b 80%, #100f12 100%);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            cursor: pointer;
+            transition: opacity 1.5s ease-out;
+        }
+        
+        #preloader h1 {
+            font-family: var(--font-display);
+            font-size: 8vw;
+            color: var(--accent-gold);
+            text-shadow: 0 0 30px var(--accent-gold);
+            letter-spacing: 20px;
+            margin-bottom: 30px;
+        }
+        
+        #preloader p {
+            font-family: var(--font-script);
+            font-size: 2.5vw;
+            color: var(--accent-red);
+            text-shadow: 0 0 10px var(--accent-red);
+            animation: pulse 2s infinite alternate;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 0.8; transform: scale(1); }
+            100% { opacity: 1; transform: scale(1.05); }
+        }
+
+        /* Ana İçerik Gizli Başlar */
+        #main-content {
+            opacity: 0;
+            transition: opacity 1.5s ease-in;
+            min-height: 100vh;
+        }
+        
+        /* Parallax Arka Plan */
+        .parallax-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://i.imgur.com/your-castle-background-image.jpg'); /* BURAYA KENDİ RESİM LİNKİNİZİ EKLEYİN */
+            background-size: cover;
+            background-position: center;
+            z-index: -2;
+            transform: translateZ(-0.5px) scale(1.5);
+            filter: brightness(0.7) grayscale(30%);
+            opacity: 0.8;
+        }
+
+        /* ======================================= */
+        /* HEADER - DAHA GÜZEL BAŞLANGIÇ KISMI */
+        /* ======================================= */
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent 70%);
+        }
+
+        header h1 {
+            font-family: var(--font-display);
+            font-size: 8vw;
+            color: var(--accent-gold);
+            letter-spacing: 25px; /* Daha epik */
+            text-shadow: 0 0 30px var(--accent-gold);
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            border-bottom: 5px double var(--accent-red);
+            padding-bottom: 10px;
+        }
+        
+        header h2 {
+            font-family: var(--font-body);
+            font-size: 2.5vw;
+            color: var(--text-light);
+            font-weight: 300;
+            letter-spacing: 8px; /* Daha vurgulu */
+            text-transform: uppercase;
+            margin-top: 5px;
+        }
+
+        /* Sayaç Kutusu */
+        #countdown-container {
+            margin-top: 60px;
+            display: flex;
+            gap: 40px;
+            padding: 20px 40px;
+            border: 5px solid var(--accent-gold);
+            background: rgba(0,0,0,0.6);
+            box-shadow: 0 0 30px rgba(184, 134, 11, 0.7);
+            border-radius: 10px; /* Yumuşak köşeler */
+        }
+
+        .time-unit span {
+            font-size: 4em; /* Daha büyük */
+            font-family: var(--font-display);
+            color: var(--text-light);
+            text-shadow: 0 0 15px var(--accent-red);
+        }
+
+        .time-unit label {
+            font-size: 1em;
+            color: var(--accent-red);
+            font-weight: bold;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+        
+        /* ======================================= */
+        /* KART STİLLERİ (ÖNCEKİ ŞABLON İLE AYNI KALDI) */
+        /* ======================================= */
+        .story-container {
+            padding: 150px 0;
+            background-color: var(--secondary-bg); 
+            color: var(--text-dark);
+            z-index: 10;
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.7) inset;
+        }
+
+        .memory-card {
+            width: 85%;
+            max-width: 1000px;
+            margin: 180px auto;
+            display: flex;
+            align-items: flex-start;
+            padding: 40px;
+            background: var(--secondary-bg);
+            border: 3px solid var(--accent-gold);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+            opacity: 0;
+            transform: translateY(100px) rotateY(30deg) scale(0.9);
+            transform-origin: left center;
+            transition: all 2s cubic-bezier(0.2, 0.8, 0.2, 1.2);
+            filter: blur(5px);
+        }
+        
+        .memory-card.in-view {
+            opacity: 1;
+            transform: translateY(0) rotateY(0deg) scale(1);
+            filter: blur(0);
+        }
+
+        .memory-card:nth-child(even) { 
+            flex-direction: row-reverse; 
+            transform-origin: right center; 
+            transform: translateY(100px) rotateY(-30deg) scale(0.9);
+        }
+        .memory-card:nth-child(even).in-view {
+            transform: translateY(0) rotateY(0deg) scale(1);
+        }
+
+        .photo-area {
+            flex: 1;
+            min-width: 45%;
+            height: 480px;
+            overflow: hidden;
+            border: 8px double var(--accent-red);
+            box-shadow: 0 0 0 15px rgba(0,0,0,0.3);
+            margin-right: 40px; 
+        }
+        .memory-card:nth-child(even) .photo-area { margin-left: 40px; margin-right: 0; }
+
+        .photo-area img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: sepia(60%) brightness(0.8);
+            transition: filter 1.2s ease, transform 1.2s;
+        }
+        
+        .memory-card.in-view img {
+            filter: sepia(0%) brightness(1);
+            transform: scale(1.08); 
+        }
+        
+        .text-content {
+            flex: 1.2;
+            padding: 20px 0;
+        }
+
+        .text-content h3 {
+            font-family: var(--font-display);
+            font-size: 2.8em;
+            color: var(--accent-red);
+            margin-top: 0;
+            border-bottom: 3px double var(--accent-gold);
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .date-label {
+            font-family: var(--font-script);
+            font-size: 1.3em;
+            color: var(--text-dark);
+            display: block;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        /* ======================================= */
+        /* MOBİL UYUMLULUK */
+        /* ======================================= */
+        @media screen and (max-width: 768px) {
+            #preloader h1 { font-size: 12vw; letter-spacing: 10px; }
+            #preloader p { font-size: 4vw; }
+            
+            header h1 { font-size: 10vw; letter-spacing: 10px; }
+            header h2 { font-size: 4vw; letter-spacing: 3px; }
+            
+            #countdown-container { gap: 10px; padding: 10px 20px; }
+            .time-unit span { font-size: 2.2em; }
+            .time-unit label { font-size: 0.6em; }
+
+            .memory-card {
+                flex-direction: column !important; 
+                padding: 20px;
+                transform: translateY(70px) rotateY(0deg) scale(0.95) !important;
+            }
+            .memory-card.in-view {
+                transform: translateY(0) rotateY(0deg) scale(1) !important;
+            }
+            .photo-area { 
+                min-width: 100%;
+                height: 300px; 
+                margin: 0 0 25px 0 !important;
+            }
+            .text-content { padding: 10px 0; text-align: center; }
+            .text-content h3 { font-size: 2.2em; }
+        }
+    </style>
+</head>
+<body>
+    
+    <audio id="love-song" src="Une Belle Histoire - Michel Fugain (Türkçe Altyazılı).mp3" preload="auto" loop></audio>
+
+    <div id="preloader" onclick="startDestiny()">
+        <h1>DESTAN BAŞLASIN</h1>
+        <p>Kraliçeme Giden Yolculuğa Başlamak İçin Tıkla/Kaydır.</p>
+    </div>
+
+    <div id="main-content">
+        <div class="parallax-bg"></div>
+
+        <header>
+            <h1>YÜREK BİR YILDIRIMI</h1>
+            <h1>AŞIK ŞÖVALYE</h1>
+            <h2>Lise 11. Sınıftan Ebediyete Mühürlenmiştir.</h2>
+            
+            <div id="countdown-container">
+            </div>
+        </header>
+
+        <div class="story-container">
+            
+            <div class="memory-card" id="card-1">
+                <div class="photo-area"><img src="resim/1.jpg" alt="Lise 11 Tanışma"></div>
+                <div class="text-content">
+                    <span class="date-label">Lise 11. Sınıf - Kasım | YÜREĞİMİN MÜHRÜ</span>
+                    <h3>Sana İlk Bakışım</h3>
+                    <p>O gün, kalemin avlusunda (Okul koridorunda) seni ilk gördüğümde, zaman durdu ve kılıcımı sana olan aşkıma adadım. **Peşinden koşacağım, Prensesim, demiştim.**</p>
+                </div>
+            </div>
+            
+            <div class="memory-card" id="card-2">
+                <div class="photo-area"><img src="resim/2.jpg" alt="Takip"></div>
+                <div class="text-content">
+                    <span class="date-label">Bir Yıllık Mücadele | REDDEDİLİŞİN KALKANLARI</span>
+                    <h3>Karşılıksız Savaş</h3>
+                    <p>Bir yıl boyunca, bana karşı ne kadar soğuk davransan da, kalbinin etrafındaki surları (beni sevmediğin o günleri) yıkmak için her gün savaştım. **Azmim, aşkımdı.**</p>
+                </div>
+            </div>
+            
+            <div class="memory-card" id="card-3">
+                <div class="photo-area"><img src="resim/6.jpg" alt="İlk Buluşma"></div>
+                <div class="text-content">
+                    <span class="date-label">Ertesi Yıl - Kasım | SURUN YIKILIŞI</span>
+                    <h3>Kalbi Kazandığım An</h3>
+                    <p>Tam bir yıl sonra, mücadelemiz sona erdi. O an, beni sevdiğini söylediğinde, kaleyi fethetmiştim! Artık benimsin. **Seni kazanmak, dünyaları fethetti.**</p>
+                </div>
+            </div>
+            
+            <div class="memory-card" id="card-4">
+                <div class="photo-area"><img src="resim/7.jpg" alt="Yeni Başlangıç"></div>
+                <div class="text-content">
+                    <span class="date-label">Yeni Dönem | KRALLIĞIMIZIN BAŞLANGICI</span>
+                    <h3>Sonsuz Aşkın Tacı</h3>
+                    <p>Artık peşinden koşan değil, el ele yürüyen iki kraliyetiz. Her günümüz, destanımızın yeni bir bölümü.</p>
+                </div>
+            </div>
+            
+            <div class="memory-card" id="card-7">
+                <div class="photo-area"><img src="resim/3.jpg" alt="Yıl Dönümü"></div>
+                <div class="text-content">
+                    <span class="date-label">Bugün | EBEDİ YEMİNİN MÜHRÜ</span>
+                    <h3>Destanımız Devam Ediyor</h3>
+                    <p>Sonsuzluğa uzanan yolculuğumuzun her anı için sana minnettarım. Seni çok seviyorum, Kraliçem!</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="finale" style="height: 30vh; background-color: var(--primary-bg); display: flex; flex-direction: column; justify-content: center; align-items: center; color: var(--accent-gold); z-index: 10;">
+            <h3 style="font-family: var(--font-display); font-size: 2.5em; text-align: center; text-shadow: 0 0 15px var(--accent-gold);">
+                AŞKIMIZIN DESTANI EBEDİDİR.
+            </h3>
+            <p style="font-size: 1.2em; margin-top: 10px; color: var(--text-light); letter-spacing: 5px; font-family: var(--font-script);">[Talha Geyik]</p>
+        </div>
+    </div>
+
+    <script>
+        // =======================================
+        // JAVASCRIPT: SAYAÇ, MÜZİK VE KART ANİMASYONLARI
+        // =======================================
+        
+        // 1. Sayaç (Hassas Sayaç)
+        const startDate = new Date('November 14, 2023 00:00:00'); // Lütfen BU TARİHİ DEĞİŞTİRİN
+        const countdownContainer = document.getElementById('countdown-container');
+
+        function updateCountdown() {
+            const now = new Date();
+            const diff = now - startDate;
+
+            const seconds = Math.floor(diff / 1000);
+            const minutes = Math.floor(seconds / 60);
+            const hours = Math.floor(minutes / 60);
+            const days = Math.floor(hours / 24);
+            const years = Math.floor(days / 365.25);
+            
+            const daysRemainder = Math.floor(days % 365.25);
+
+            countdownContainer.innerHTML = `
+                <div class="time-unit"><span>${years}</span> <label>YIL</label></div>
+                <div class="time-unit"><span>${daysRemainder}</span> <label>GÜN</label></div>
+                <div class="time-unit"><span>${hours % 24}</span> <label>SAAT</label></div>
+                <div class="time-unit"><span>${minutes % 60}</span> <label>DAKİKA</label></div>
+                <div class="time-unit"><span>${seconds % 60}</span> <label>SANİYE</label></div>
+            `;
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // 2. Müzik ve Giriş Kapısı Kontrolü
+        const loveSong = document.getElementById('love-song');
+        const preloader = document.getElementById('preloader');
+        const mainContent = document.getElementById('main-content');
+        
+        // Kullanıcı Tıkladığında/Kaydırdığında Başlat
+        function startDestiny() {
+            // 1. Müziği Başlat
+            loveSong.volume = 0.4;
+            loveSong.play().catch(error => {
+                console.error("Müzik otomatik başlatılamadı:", error);
+            });
+            
+            // 2. Kapıyı Kapat (Preloader'ı Gizle)
+            preloader.style.opacity = '0';
+            setTimeout(() => {
+                preloader.style.display = 'none';
+                // 3. Ana İçeriği Göster
+                mainContent.style.opacity = '1';
+                // 4. Kart animasyonlarını başlat (scroll event'ini simüle et)
+                checkCardVisibility();
+            }, 1500); // CSS geçiş süresi kadar bekle
+        }
+
+        // 3. Kart Animasyonu (Sayfa Dönüşü Efekti)
+        const cards = document.querySelectorAll('.memory-card');
+        const windowHeight = window.innerHeight;
+        
+        function checkCardVisibility() {
+            cards.forEach(card => {
+                const cardTop = card.getBoundingClientRect().top;
+                
+                if (cardTop < windowHeight * 0.75) {
+                    card.classList.add('in-view');
+                } else {
+                    card.classList.remove('in-view');
+                }
+            });
+        }
+        
+        // Müzik başladıktan sonra kart animasyonlarını aktif et
+        mainContent.addEventListener('scroll', checkCardVisibility);
+        window.addEventListener('scroll', checkCardVisibility);
+    </script>
+</body>
+</html>
